@@ -1,36 +1,217 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Multi-Language Documentation Portal (Next.js)
 
-## Getting Started
+## Project Overview
 
-First, run the development server:
+This project is a high-performance, multi-language documentation portal built using Next.js (App Router).  
+It demonstrates modern documentation architecture by combining static site performance with dynamic content updates through Incremental Static Regeneration (ISR).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The portal supports multiple languages, multiple documentation versions, client-side search, API reference rendering, and is fully containerized using Docker.
+
+---
+
+## Features
+
+- Incremental Static Regeneration (ISR) with 60-second revalidation
+- Internationalization (i18n) using locale-based sub-path routing
+- Supported languages:
+  - English (en)
+  - Spanish (es)
+  - French (fr)
+  - German (de)
+- Versioned documentation:
+  - v1
+  - v2
+  - v3
+- Markdown-based documentation content
+- Sidebar navigation for documentation pages
+- Table of Contents (TOC) with active section highlighting
+- Client-side full-text search using FlexSearch
+- Light and Dark theme toggle
+- API Reference page rendered using Swagger UI
+- Health check endpoint for container monitoring
+- Fully containerized using Docker and Docker Compose
+
+---
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS
+- FlexSearch
+- Swagger UI React
+- Docker
+- Docker Compose
+
+---
+
+## Project Structure
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+docs-portal/
+├── _docs/                     
+│   ├── en/v1/
+│   ├── en/v2/
+│   ├── en/v3/
+│   ├── es/v1/
+│   ├── fr/v1/
+│   └── de/v1/
+├── public/
+│   └── openapi.json         
+├── src/
+│   ├── app/
+│   │   ├── [locale]/docs/[version]/[slug]/page.tsx
+│   │   ├── api/health/route.ts
+│   │   └── api-reference/page.tsx
+│   ├── components/
+│   ├── lib/
+│   └── types/
+├── Dockerfile
+├── docker-compose.yml
+├── .env.example
+└── README.md
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+### Documentation Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+- /en/docs/v1/introduction
+- /es/docs/v1/introduction
+- /fr/docs/v1/introduction
+- /de/docs/v1/introduction
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+### API Reference
+
+
+
+- /api-reference
+
+
+
+### Health Check
+
+
+
+- /api/health
+
+
+
+---
+
+## Incremental Static Regeneration (ISR)
+
+- All documentation pages are statically generated
+- Pages revalidate every 60 seconds
+- Ensures fast performance while allowing content updates without a full rebuild
+
+---
+
+## Search Functionality
+
+- Client-side full-text search implemented using FlexSearch
+- Searches documentation titles and content
+- Preserves the current language context
+- Displays relevant results or a "No results found" message
+
+---
+
+## API Reference
+
+- API documentation is rendered using Swagger UI
+- OpenAPI specification is loaded from:
+public/openapi.json
+
+
+
+---
+
+## Docker Setup
+
+### Environment Variables
+
+- Create a `.env` file from the example:
+
+- cp .env.example .env
+
+
+
+### Run with Docker Compose
+
+
+
+- docker-compose up --build
+
+
+
+- The application will be available at:
+
+
+
+[http://localhost:3000](http://localhost:3000)
+
+
+
+### Health Check
+
+- Docker uses the following endpoint to verify container health:
+
+
+
+[http://localhost:3000/api/health](http://localhost:3000/api/health)
+
+
+
+---
+
+## Local Development
+
+
+
+- npm install
+- npm run dev
+
+
+
+Open:
+
+
+
+[http://localhost:3000/en/docs/v1/introduction](http://localhost:3000/en/docs/v1/introduction)
+
+
+---
+
+## Build for Production
+
+
+
+- npm run build
+- npm run start
+
+
+
+---
+
+## Summary
+
+This project demonstrates how to build a modern documentation portal using Next.js with:
+
+- High performance through static generation
+- Dynamic freshness using ISR
+- Multi-language and multi-version support
+- Search, API documentation, and containerized deployment
+
+It is designed to reflect real-world documentation systems used in production environments.
+
+
+
+---
